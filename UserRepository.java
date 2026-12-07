@@ -6,7 +6,7 @@ import java.util.List;
 
 public class UserRepository {
 
-    // CREATE
+    
     public Customer createCustomer(String username, String password, String fullName, String phone)
             throws RestaurantException {
         String sql = "INSERT INTO users (username, password, full_name, role, phone) VALUES (?, ?, ?, 'CUSTOMER', ?) RETURNING id";
@@ -31,7 +31,7 @@ public class UserRepository {
         }
     }
 
-    // READ (по логину)
+    
     public User findByUsername(String username) throws RestaurantException {
         String sql = "SELECT id, username, password, full_name, role, phone FROM users WHERE LOWER(username) = LOWER(?)";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
@@ -47,7 +47,7 @@ public class UserRepository {
         }
     }
 
-    // READ (все пользователи)
+    
     public List<User> findAll() throws RestaurantException {
         List<User> list = new ArrayList<>();
         String sql = "SELECT id, username, password, full_name, role, phone FROM users ORDER BY id";
