@@ -8,7 +8,7 @@ public class AuthService {
     private int nextId = 1;
 
     public AuthService() {
-        // Стартовые аккаунты для проверки входа
+        
         users.add(new Waiter("U-" + (nextId++), "waiter1", "1234", "Алия Нурланова"));
         users.add(new Customer("U-" + (nextId++), "guest1", "1234", "Тимур Сериков", "+7-701-555-0199"));
     }
